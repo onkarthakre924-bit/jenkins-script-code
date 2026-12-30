@@ -1,0 +1,33 @@
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Downloading GitHub Repository'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Building HTML Project'
+                sh 'ls -l'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Checking index.html file'
+                sh 'test -f index.html'
+            }
+        }
+
+        stage('Success') {
+            steps {
+                echo 'Project Pipeline Successfully Completed!'
+            }
+        }
+    }
+}
